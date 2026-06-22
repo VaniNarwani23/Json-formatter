@@ -146,21 +146,37 @@ function JsonFormatter() {
     <div className="jf-app">
       {/* Top nav */}
       <header className="jf-nav">
-        <div className="jf-brand">
-          <span className="jf-brand-mark">{"{}"}</span>
-          <span>json</span>
-          <span className="jf-brand-slash">/</span>
-          <span>fmt</span>
-          <span className="jf-brand-tag">v1.0</span>
+        <div className="jf-nav-left">
+          <a href="/" className="jf-brand" aria-label="json/fmt home">
+            <span className="jf-brand-mark">{"{}"}</span>
+            <span className="jf-brand-text">
+              <span>json</span>
+              <span className="jf-brand-slash">/</span>
+              <span>fmt</span>
+            </span>
+            <span className="jf-brand-tag">v1.0</span>
+          </a>
+          <span className="jf-nav-sep" aria-hidden />
+          <nav className="jf-nav-primary" aria-label="Primary">
+            <a className="jf-nav-link is-active" href="#workspace">
+              <span className="jf-nav-dot" />
+              Formatter
+            </a>
+            <a className="jf-nav-link" href="#shortcuts">Shortcuts</a>
+            <a className="jf-nav-link" href="#about">About</a>
+          </nav>
         </div>
-        <nav className="jf-nav-right">
-          <a className="jf-nav-link" href="#shortcuts">shortcuts</a>
-          <a className="jf-nav-link" href="#about">about</a>
+        <div className="jf-nav-right">
+          <button type="button" className="jf-cmdk" aria-label="Open command palette">
+            <span className="jf-cmdk-icon">⌘</span>
+            <span className="jf-cmdk-text">Search</span>
+            <span className="jf-kbd"><kbd>⌘</kbd><kbd>K</kbd></span>
+          </button>
           <span className="jf-status" data-state={status.state}>
             <span className="jf-status-dot" />
             <span>{status.label}</span>
           </span>
-        </nav>
+        </div>
       </header>
 
       {/* Hero */}
@@ -202,8 +218,30 @@ function JsonFormatter() {
         </aside>
       </section>
 
-      {/* Workspace */}
-      <main className="jf-workspace">
+      {/* Workspace — macOS window frame */}
+      <main className="jf-window-wrap" id="workspace">
+        <div className="jf-window">
+          <div className="jf-window-bar">
+            <div className="jf-traffic" aria-hidden>
+              <span className="jf-traffic-dot jf-traffic-red" />
+              <span className="jf-traffic-dot jf-traffic-yellow" />
+              <span className="jf-traffic-dot jf-traffic-green" />
+            </div>
+            <div className="jf-window-url">
+              <span className="jf-window-lock" aria-hidden>⌁</span>
+              <span className="jf-window-host">json.fmt</span>
+              <span className="jf-window-path">/workspace</span>
+            </div>
+            <div className="jf-window-tabs" role="tablist">
+              <button className="jf-window-tab is-active" role="tab" aria-selected="true">
+                <span className="jf-window-tab-dot" /> Editor
+              </button>
+              <button className="jf-window-tab" role="tab" aria-selected="false">Diff</button>
+              <button className="jf-window-tab" role="tab" aria-selected="false">Schema</button>
+            </div>
+          </div>
+
+          <div className="jf-workspace">
         {/* INPUT CARD */}
         <section className="jf-card" aria-labelledby="jf-input-label">
           <div className="jf-card-head">

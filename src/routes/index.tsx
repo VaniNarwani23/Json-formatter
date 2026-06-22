@@ -359,7 +359,7 @@ function JsonFormatter() {
           </h1>
           <p>
             A focused two-pane editor for pasting, fixing, and shaping JSON. Runs entirely in your
-            browser — nothing leaves your tab.
+            browser nothing leaves your tab.
           </p>
           <div className="jf-hero-cta">
             <button className="jf-btn jf-btn-primary" type="button" onClick={loadSample}>

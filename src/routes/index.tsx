@@ -5,9 +5,16 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "JSON Formatter & Validator — A quiet workspace for clean JSON" },
-      { name: "description", content: "Format, validate, minify, diff and infer schemas for JSON in a calm, focused workspace. Entirely in your browser." },
+      {
+        name: "description",
+        content:
+          "Format, validate, minify, diff and infer schemas for JSON in a calm, focused workspace. Entirely in your browser.",
+      },
       { property: "og:title", content: "JSON Formatter & Validator" },
-      { property: "og:description", content: "Format, validate, minify, diff and infer schemas for JSON." },
+      {
+        property: "og:description",
+        content: "Format, validate, minify, diff and infer schemas for JSON.",
+      },
     ],
   }),
   component: JsonFormatter,
@@ -72,7 +79,6 @@ function lineCount(s: string) {
   return s.split("\n").length;
 }
 
-// Naive line-by-line diff between original input and formatted output
 function buildDiff(a: string, b: string) {
   const al = a.split("\n");
   const bl = b.split("\n");
@@ -91,7 +97,6 @@ function buildDiff(a: string, b: string) {
   return rows;
 }
 
-// Infer a minimal JSON Schema (draft-07ish) from a parsed value
 function inferSchema(value: unknown): Record<string, unknown> {
   if (value === null) return { type: "null" };
   if (Array.isArray(value)) {
@@ -159,7 +164,8 @@ function JsonFormatter() {
     }
     try {
       const parsed = JSON.parse(raw);
-      const text = mode === "format" ? JSON.stringify(parsed, null, INDENT_SIZE) : JSON.stringify(parsed);
+      const text =
+        mode === "format" ? JSON.stringify(parsed, null, INDENT_SIZE) : JSON.stringify(parsed);
       setOutput(text);
       setError(null);
       setStatus({ state: "valid", label: "Valid JSON" });
@@ -186,7 +192,7 @@ function JsonFormatter() {
       setCopied(true);
       setTimeout(() => setCopied(false), 1400);
     } catch {
-      /* noop */
+      void 0;
     }
   };
 
@@ -198,7 +204,7 @@ function JsonFormatter() {
         inputRef.current?.focus();
       }
     } catch {
-      /* noop */
+      void 0;
     }
   };
 
@@ -242,7 +248,6 @@ function JsonFormatter() {
     }
   };
 
-  // Global ⌘K / Ctrl+K
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -276,7 +281,6 @@ function JsonFormatter() {
       { id: "tab-diff", label: "Switch to Diff view", hint: "", run: () => setTab("diff") },
       { id: "tab-schema", label: "Switch to Schema view", hint: "", run: () => setTab("schema") },
     ],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [input, output],
   );
   const filteredCommands = useMemo(() => {
@@ -287,7 +291,6 @@ function JsonFormatter() {
 
   return (
     <div className="jf-app">
-      {/* Top nav */}
       <header className="jf-nav">
         <div className="jf-nav-left">
           <a href="/" className="jf-brand" aria-label="json/fmt home">
@@ -334,7 +337,10 @@ function JsonFormatter() {
           >
             <span className="jf-cmdk-icon">⌘</span>
             <span className="jf-cmdk-text">Run a command…</span>
-            <span className="jf-kbd"><kbd>⌘</kbd><kbd>K</kbd></span>
+            <span className="jf-kbd">
+              <kbd>⌘</kbd>
+              <kbd>K</kbd>
+            </span>
           </button>
           <span className="jf-status" data-state={status.state}>
             <span className="jf-status-dot" />
@@ -343,7 +349,6 @@ function JsonFormatter() {
         </div>
       </header>
 
-      {/* Hero */}
       <section className="jf-hero">
         <div>
           <div className="jf-eyebrow">A no-noise JSON workbench</div>
@@ -353,8 +358,8 @@ function JsonFormatter() {
             ship <span className="jf-accent-word">clean JSON.</span>
           </h1>
           <p>
-            A focused two-pane editor for pasting, fixing, and shaping JSON.
-            Runs entirely in your browser — nothing leaves your tab.
+            A focused two-pane editor for pasting, fixing, and shaping JSON. Runs entirely in your
+            browser — nothing leaves your tab.
           </p>
           <div className="jf-hero-cta">
             <button className="jf-btn jf-btn-primary" type="button" onClick={loadSample}>
@@ -362,7 +367,10 @@ function JsonFormatter() {
             </button>
             <button className="jf-btn jf-btn-ghost" type="button" onClick={() => setCmdkOpen(true)}>
               Open command palette
-              <span className="jf-kbd"><kbd>⌘</kbd><kbd>K</kbd></span>
+              <span className="jf-kbd">
+                <kbd>⌘</kbd>
+                <kbd>K</kbd>
+              </span>
             </button>
           </div>
         </div>
@@ -398,7 +406,6 @@ function JsonFormatter() {
         </aside>
       </section>
 
-      {/* Workspace — macOS window frame */}
       <main className="jf-window-wrap" id="workspace">
         <div className="jf-window">
           <div className="jf-window-bar">
@@ -408,7 +415,9 @@ function JsonFormatter() {
               <span className="jf-traffic-dot jf-traffic-green" />
             </div>
             <div className="jf-window-url">
-              <span className="jf-window-lock" aria-hidden>⌁</span>
+              <span className="jf-window-lock" aria-hidden>
+                ⌁
+              </span>
               <span className="jf-window-host">json.fmt</span>
               <span className="jf-window-path">/{tab}</span>
             </div>
@@ -431,7 +440,6 @@ function JsonFormatter() {
 
           {tab === "editor" && (
             <div className="jf-workspace">
-              {/* INPUT CARD */}
               <section className="jf-card" aria-labelledby="jf-input-label">
                 <div className="jf-card-head">
                   <span className="jf-tab" data-active="true">
@@ -471,14 +479,22 @@ function JsonFormatter() {
 
                 <div className="jf-card-foot">
                   <div className="jf-actions">
-                    <button className="jf-btn jf-btn-primary" type="button" onClick={() => run("format")}>
+                    <button
+                      className="jf-btn jf-btn-primary"
+                      type="button"
+                      onClick={() => run("format")}
+                    >
                       Format &amp; Validate
                       <span className="jf-kbd">
                         <kbd>⌘</kbd>
                         <kbd>↵</kbd>
                       </span>
                     </button>
-                    <button className="jf-btn jf-btn-ghost" type="button" onClick={() => run("minify")}>
+                    <button
+                      className="jf-btn jf-btn-ghost"
+                      type="button"
+                      onClick={() => run("minify")}
+                    >
                       Minify
                     </button>
                     <button className="jf-btn jf-btn-quiet" type="button" onClick={handlePaste}>
@@ -494,7 +510,6 @@ function JsonFormatter() {
                 </div>
               </section>
 
-              {/* OUTPUT CARD */}
               <section className="jf-card" aria-labelledby="jf-output-label">
                 <div className="jf-card-head">
                   <span className="jf-tab" data-active={output ? "true" : "false"}>
@@ -569,7 +584,8 @@ function JsonFormatter() {
                   ))
                 ) : (
                   <div className="jf-empty">
-                    Format some JSON first — the diff compares your raw input against the formatted output.
+                    Format some JSON first — the diff compares your raw input against the formatted
+                    output.
                   </div>
                 )}
               </div>
@@ -614,9 +630,7 @@ function JsonFormatter() {
       </main>
 
       <footer className="jf-footer" id="about">
-        <p>
-          Built with care · runs entirely in your browser · zero tracking
-        </p>
+        <p>Built with care · runs entirely in your browser · zero tracking</p>
         <a
           className="jf-footer-btn"
           href="https://digitalheroesco.com"
@@ -624,13 +638,19 @@ function JsonFormatter() {
           rel="noopener noreferrer"
         >
           Built for Digital Heroes
-          <span className="jf-footer-arrow" aria-hidden>↗</span>
+          <span className="jf-footer-arrow" aria-hidden>
+            ↗
+          </span>
         </a>
       </footer>
 
-      {/* Command palette */}
       {cmdkOpen && (
-        <div className="jf-cmdk-overlay" role="dialog" aria-modal="true" onClick={() => setCmdkOpen(false)}>
+        <div
+          className="jf-cmdk-overlay"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setCmdkOpen(false)}
+        >
           <div className="jf-cmdk-panel" onClick={(e) => e.stopPropagation()}>
             <div className="jf-cmdk-search">
               <span className="jf-cmdk-icon">⌘</span>
@@ -641,7 +661,9 @@ function JsonFormatter() {
                 onChange={(e) => setCmdkQuery(e.target.value)}
                 placeholder="Type a command…"
               />
-              <span className="jf-kbd"><kbd>esc</kbd></span>
+              <span className="jf-kbd">
+                <kbd>esc</kbd>
+              </span>
             </div>
             <ul className="jf-cmdk-list">
               {filteredCommands.length === 0 ? (

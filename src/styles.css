@@ -174,8 +174,14 @@
     radial-gradient(circle at 50% -200px, rgba(196, 242, 94, 0.06), transparent 60%),
     linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-  background-size: auto, 56px 56px, 56px 56px;
-  background-position: 0 0, 0 0, 0 0;
+  background-size:
+    auto,
+    56px 56px,
+    56px 56px;
+  background-position:
+    0 0,
+    0 0,
+    0 0;
   color: var(--jf-text);
   font-family: var(--jf-sans);
   display: flex;
@@ -223,7 +229,9 @@
   letter-spacing: -0.04em;
   box-shadow: 0 0 24px rgba(196, 242, 94, 0.25);
 }
-.jf-brand-slash { color: var(--jf-text-3); }
+.jf-brand-slash {
+  color: var(--jf-text-3);
+}
 .jf-brand-tag {
   margin-left: 0.4rem;
   padding: 0.15rem 0.45rem;
@@ -245,9 +253,14 @@
   text-decoration: none;
   padding: 0.4rem 0.6rem;
   border-radius: 6px;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
 }
-.jf-nav-link:hover { color: var(--jf-text); background: rgba(255, 255, 255, 0.03); }
+.jf-nav-link:hover {
+  color: var(--jf-text);
+  background: rgba(255, 255, 255, 0.03);
+}
 
 /* ---------- Status pill ---------- */
 .jf-status {
@@ -302,7 +315,11 @@
   align-items: end;
 }
 @media (max-width: 880px) {
-  .jf-hero { grid-template-columns: 1fr; padding-top: 3rem; gap: 1.5rem; }
+  .jf-hero {
+    grid-template-columns: 1fr;
+    padding-top: 3rem;
+    gap: 1.5rem;
+  }
 }
 
 .jf-eyebrow {
@@ -405,7 +422,9 @@
   align-items: start;
 }
 @media (max-width: 980px) {
-  .jf-workspace { grid-template-columns: 1fr; }
+  .jf-workspace {
+    grid-template-columns: 1fr;
+  }
 }
 
 .jf-card {
@@ -418,7 +437,9 @@
   flex-direction: column;
   transition: border-color 0.2s ease;
 }
-.jf-card:hover { border-color: var(--jf-line-2); }
+.jf-card:hover {
+  border-color: var(--jf-line-2);
+}
 
 .jf-card-head {
   display: flex;
@@ -447,7 +468,10 @@
   border-radius: 50%;
   background: var(--jf-text-3);
 }
-.jf-tab[data-active="true"] .jf-tab-dot { background: var(--jf-accent); box-shadow: 0 0 8px var(--jf-accent); }
+.jf-tab[data-active="true"] .jf-tab-dot {
+  background: var(--jf-accent);
+  box-shadow: 0 0 8px var(--jf-accent);
+}
 
 .jf-card-meta {
   display: inline-flex;
@@ -482,8 +506,13 @@
   background: rgba(255, 255, 255, 0.04);
   border-color: var(--jf-line-2);
 }
-.jf-icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-.jf-icon-btn.copied { color: var(--jf-accent); }
+.jf-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.jf-icon-btn.copied {
+  color: var(--jf-accent);
+}
 
 /* ---------- Editor surfaces ---------- */
 .jf-editor {
@@ -523,10 +552,16 @@
   white-space: pre;
   overflow: auto;
 }
-.jf-textarea::placeholder { color: var(--jf-text-3); }
+.jf-textarea::placeholder {
+  color: var(--jf-text-3);
+}
 
-.jf-editor:focus-within { background: #07080b; }
-.jf-editor:focus-within .jf-gutter { color: var(--jf-text-2); }
+.jf-editor:focus-within {
+  background: #07080b;
+}
+.jf-editor:focus-within .jf-gutter {
+  color: var(--jf-text-2);
+}
 
 .jf-output-placeholder {
   display: block;
@@ -535,11 +570,21 @@
   font-size: 0.85rem;
 }
 
-.jf-tok-key    { color: #b0c8f0; }
-.jf-tok-string { color: #a8d8a8; }
-.jf-tok-number { color: var(--jf-accent-2); }
-.jf-tok-bool   { color: #d8a8e0; }
-.jf-tok-null   { color: #d8a8e0; }
+.jf-tok-key {
+  color: #b0c8f0;
+}
+.jf-tok-string {
+  color: #a8d8a8;
+}
+.jf-tok-number {
+  color: var(--jf-accent-2);
+}
+.jf-tok-bool {
+  color: #d8a8e0;
+}
+.jf-tok-null {
+  color: #d8a8e0;
+}
 
 /* ---------- Footer toolbar inside card ---------- */
 .jf-card-foot {
@@ -576,18 +621,24 @@
   background: transparent;
   color: var(--jf-text);
 }
-.jf-btn:active { transform: translateY(1px); }
+.jf-btn:active {
+  transform: translateY(1px);
+}
 
 .jf-btn-primary {
   background: var(--jf-accent);
   color: #0a0c08;
   border-color: var(--jf-accent);
-  box-shadow: 0 0 0 1px rgba(196, 242, 94, 0.2), 0 8px 24px -8px rgba(196, 242, 94, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(196, 242, 94, 0.2),
+    0 8px 24px -8px rgba(196, 242, 94, 0.4);
 }
 .jf-btn-primary:hover {
   background: var(--jf-accent-2);
   border-color: var(--jf-accent-2);
-  box-shadow: 0 0 0 1px rgba(196, 242, 94, 0.3), 0 12px 28px -8px rgba(196, 242, 94, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(196, 242, 94, 0.3),
+    0 12px 28px -8px rgba(196, 242, 94, 0.55);
 }
 .jf-btn-primary .jf-kbd kbd {
   background: rgba(10, 12, 8, 0.18);
@@ -652,7 +703,9 @@
   text-decoration: none;
   transition: color 0.15s ease;
 }
-.jf-footer a:hover { color: var(--jf-text); }
+.jf-footer a:hover {
+  color: var(--jf-text);
+}
 
 .jf-footer-btn {
   display: inline-flex;
@@ -673,9 +726,12 @@
   color: var(--jf-accent);
   background: var(--jf-accent-soft);
 }
-.jf-footer-arrow { transition: transform 0.2s ease; }
-.jf-footer-btn:hover .jf-footer-arrow { transform: translate(2px, -2px); }
-
+.jf-footer-arrow {
+  transition: transform 0.2s ease;
+}
+.jf-footer-btn:hover .jf-footer-arrow {
+  transform: translate(2px, -2px);
+}
 
 /* ---------- Navbar (enhanced) ---------- */
 .jf-nav-left {
@@ -753,8 +809,16 @@
   text-align: left;
 }
 @media (max-width: 720px) {
-  .jf-nav-sep, .jf-nav-primary, .jf-cmdk-text, .jf-cmdk-icon { display: none; }
-  .jf-cmdk { min-width: 0; padding: 0.4rem 0.55rem; }
+  .jf-nav-sep,
+  .jf-nav-primary,
+  .jf-cmdk-text,
+  .jf-cmdk-icon {
+    display: none;
+  }
+  .jf-cmdk {
+    min-width: 0;
+    padding: 0.4rem 0.55rem;
+  }
 }
 
 /* ---------- macOS-style window frame ---------- */
@@ -769,8 +833,7 @@
   border: 1px solid var(--jf-line-2);
   border-radius: 16px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0)),
-    var(--jf-bg-1);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0)), var(--jf-bg-1);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.05) inset,
     0 30px 60px -30px rgba(0, 0, 0, 0.7),
@@ -785,8 +848,7 @@
   padding: 0.7rem 0.9rem;
   border-bottom: 1px solid var(--jf-line);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0)),
-    var(--jf-bg-2);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0)), var(--jf-bg-2);
 }
 .jf-traffic {
   display: inline-flex;
@@ -801,9 +863,15 @@
   display: inline-block;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25) inset;
 }
-.jf-traffic-red    { background: #ff5f57; }
-.jf-traffic-yellow { background: #febc2e; }
-.jf-traffic-green  { background: #28c840; }
+.jf-traffic-red {
+  background: #ff5f57;
+}
+.jf-traffic-yellow {
+  background: #febc2e;
+}
+.jf-traffic-green {
+  background: #28c840;
+}
 
 .jf-window-url {
   justify-self: center;
@@ -820,9 +888,16 @@
   font-size: 0.74rem;
   color: var(--jf-text-2);
 }
-.jf-window-lock { color: var(--jf-accent); font-size: 0.85rem; }
-.jf-window-host { color: var(--jf-text); }
-.jf-window-path { color: var(--jf-text-3); }
+.jf-window-lock {
+  color: var(--jf-accent);
+  font-size: 0.85rem;
+}
+.jf-window-host {
+  color: var(--jf-text);
+}
+.jf-window-path {
+  color: var(--jf-text-3);
+}
 
 .jf-window-tabs {
   display: inline-flex;
@@ -847,7 +922,9 @@
   gap: 0.4rem;
   transition: all 0.15s ease;
 }
-.jf-window-tab:hover { color: var(--jf-text); }
+.jf-window-tab:hover {
+  color: var(--jf-text);
+}
 .jf-window-tab.is-active {
   background: rgba(255, 255, 255, 0.05);
   border-color: var(--jf-line-2);
@@ -869,9 +946,15 @@
   gap: 1rem;
 }
 @media (max-width: 720px) {
-  .jf-window-url { display: none; }
-  .jf-window-bar { grid-template-columns: auto 1fr; }
-  .jf-window-tabs { justify-self: end; }
+  .jf-window-url {
+    display: none;
+  }
+  .jf-window-bar {
+    grid-template-columns: auto 1fr;
+  }
+  .jf-window-tabs {
+    justify-self: end;
+  }
 }
 
 /* ---------- Nav primary as buttons ---------- */
@@ -937,12 +1020,28 @@
   word-break: break-word;
   color: var(--jf-text-2);
 }
-.jf-diff-add { background: rgba(143, 214, 163, 0.06); border-left-color: var(--jf-success); }
-.jf-diff-add .jf-diff-sign { color: var(--jf-success); }
-.jf-diff-add .jf-diff-text { color: var(--jf-text); }
-.jf-diff-del { background: rgba(224, 176, 122, 0.06); border-left-color: var(--jf-warn); }
-.jf-diff-del .jf-diff-sign { color: var(--jf-warn); }
-.jf-diff-del .jf-diff-text { color: var(--jf-text-2); text-decoration: line-through; opacity: 0.85; }
+.jf-diff-add {
+  background: rgba(143, 214, 163, 0.06);
+  border-left-color: var(--jf-success);
+}
+.jf-diff-add .jf-diff-sign {
+  color: var(--jf-success);
+}
+.jf-diff-add .jf-diff-text {
+  color: var(--jf-text);
+}
+.jf-diff-del {
+  background: rgba(224, 176, 122, 0.06);
+  border-left-color: var(--jf-warn);
+}
+.jf-diff-del .jf-diff-sign {
+  color: var(--jf-warn);
+}
+.jf-diff-del .jf-diff-text {
+  color: var(--jf-text-2);
+  text-decoration: line-through;
+  opacity: 0.85;
+}
 
 /* ---------- Command palette ---------- */
 .jf-cmdk-overlay {
@@ -957,7 +1056,14 @@
   padding: 10vh 1rem 1rem;
   animation: jf-fade 0.12s ease-out;
 }
-@keyframes jf-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes jf-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 .jf-cmdk-panel {
   width: 100%;
   max-width: 560px;
@@ -986,7 +1092,9 @@
   font-family: var(--jf-sans);
   font-size: 0.95rem;
 }
-.jf-cmdk-input::placeholder { color: var(--jf-text-3); }
+.jf-cmdk-input::placeholder {
+  color: var(--jf-text-3);
+}
 .jf-cmdk-list {
   list-style: none;
   margin: 0;

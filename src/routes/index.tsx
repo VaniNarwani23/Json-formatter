@@ -338,6 +338,8 @@ function JsonFormatter() {
             </pre>
           </div>
         </section>
+          </div>
+        </div>
       </main>
 
       <footer className="jf-footer" id="about">

@@ -631,6 +631,9 @@ function JsonFormatter() {
 
       <footer className="jf-footer" id="about">
         <p>Built with care · runs entirely in your browser · zero tracking</p>
+        <p className="footer-credit">
+          Vani Narwani | <a href="mailto:vaninarwani@gmail.com">vaninarwani@gmail.com</a>
+        </p>
         <a
           className="jf-footer-btn"
           href="https://digitalheroesco.com"
